@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: es-cluster
+  namespace: devopsmolvi-elasticsearch
+  labels:
+    app: es-cluster
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app: es-cluster
+  ports:
+    - name: rest
+      port: 9200
+    - name: inter-node
+      port: 9300
