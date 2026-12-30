@@ -10,13 +10,11 @@ spec:
   source:
     repoURL: https://github.com/rabia020/gitops-eks-argocd.git
     targetRevision: HEAD
-    path: es-cluster
+    path: my-own-cluster
   destination:
     server: https://kubernetes.default.svc
-    namespace: es-cluster
+    namespace: argocd-elasticsearch
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
