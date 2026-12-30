@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: es-cluster
-  namespace: devopsmolvi-elasticsearch
+  namespace: argocd-elasticsearch
 spec:
   serviceName: es-cluster
   replicas: 2
