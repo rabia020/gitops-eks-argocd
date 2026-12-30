@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: es-public
+  namespace: argocd-elasticsearch
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+spec:
+  type: LoadBalancer
+  loadBalancerClass: eks.amazonaws.com/nlb
+  loadBalancerSourceRanges:
+    - 182.180.52.166/32
+  selector:
+    app: es-cluster
+  ports:
+    - name: rest
+      port: 9200
+      targetPort: 9200
